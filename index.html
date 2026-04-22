@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -358,7 +358,12 @@ html, body {
 .sector-area-item.status-red { border-left-color: var(--red); }
 
 .sector-area-item:hover { transform: translateX(2px); background: rgba(129, 140, 248, 0.1); }
-.light-mode .sector-area-item { background: #f1f5f9; border-color: rgba(0,0,0,0.03); }
+.light-mode .sector-area-item { 
+  background: #f1f5f9; 
+  border-top-color: rgba(0,0,0,0.05);
+  border-right-color: rgba(0,0,0,0.05);
+  border-bottom-color: rgba(0,0,0,0.05);
+}
 .sector-area-item:active { background: rgba(79, 70, 229, 0.1); transform: scale(0.98); }
 .sector-area-top {
   display: flex;
@@ -882,31 +887,50 @@ const SETORES = [
   {
     nome: 'Preparação de Carga',
     subareas: [
-      'Galpão de recebimento de minério',
-      'Britador primário',
-      'Planta de amostragem',
-      'Misturador de pó britagem primária',
-      'Galpões de retomada tripers A, B e C',
-      'Fornalha',
-      'Sistema de picagem de madeira',
-      'Forno secador',
-      'Depósitos de materiais britagem terciária',
-      'Parte superior do prédio da britagem terciária - silo de minério grosso',
-      'Parte superior do prédio do silo retomada',
-      'Fosso da TC:627-02 transporte de cavaco',
-      'Estocagem de pó',
-      'Depósito de escória'
+      '1 – Galpão de recebimento de minério',
+      '2 – Banheiro do galpão de recebimento de minério',
+      '3 – Britador primário',
+      '4 – Planta de amostragem',
+      '5 – Misturador de pó - britagem primária',
+      '6 – Galpões de retomada trippers A, B e C',
+      '7 – Fornalha',
+      '8 – Sistema de picagem de madeira',
+      '9 – Banheiro próximo à sala de supervisão',
+      '10 – Forno secador',
+      '11 – Depósitos de materiais - britagem terciária',
+      '12 – Parte superior do prédio da britagem terciária - silo de minério grosso',
+      '13 – Parte superior do prédio do silo retomada',
+      '14 – Fosso da TC:627-02 - transporte de cavaco',
+      '15 – Galpão de estacionamento de máquinas (em frente à antiga carpintaria)',
+      '16 – Pátio de estacionamento de carretas',
+      '17 – Estocagem de pó',
+      '18 – Antiga casa de recebimento de notas',
+      '19 – Depósito de escória'
     ]
   },
   {
     nome: 'Infraestrutura',
     subareas: [
-      '1- Prédio de apoio H&F',
-      '2 – Área de armazenamento de ferramentas H&F próximo a carpintaria',
+      '1 – Prédio de apoio H&F',
+      '2 – Área de armazenamento de ferramentas H&F próximo à carpintaria',
       '3 – Container Selcar',
       '4 – Estacionamento Externo (Entrada da Usina)',
       '5 – Área de lazer',
-      '6 – Vila residencial'
+      '6 – Vila residencial',
+      '7 – Estação de tratamento (Vila dos supervisores)'
+    ]
+  },
+  {
+    nome: 'Manutenção Elétrica',
+    subareas: [
+      '1 – CCM Britagem primária',
+      '2 – CCM Cavaco',
+      '3 – Tenda de apoio da empresa Alfa (em frente à antiga carpintaria)',
+      '4 – Subestação principal',
+      '5 – Galpão de estoque de transformadores (próximo à administração)',
+      '6 – CCM Refino',
+      '7 – CCM (sala de apoio no prédio CTM)',
+      '8 – Sala de elétrica e instrumentação'
     ]
   },
   {
@@ -916,7 +940,7 @@ const SETORES = [
       '2 – Canteiro H. Sampaio',
       '3 – Canteiro Guimarães',
       '4 – Canteiro STMIL',
-      '5 – Sala da Engenharia'
+      '5 – Sala da engenharia'
     ]
   },
   {
@@ -979,21 +1003,94 @@ const SETORES = [
     ]
   },
   {
-    nome: 'Manutenção Elétrica',
+    nome: 'Administração, Refeitório e RH',
     subareas: [
-      '1 – CCM Britagem primária',
-      '2 – CCM Cavaco',
-      '3 – Tenda de apoio da empresa Alfa (em frente à antiga carpintaria)',
-      '4 – Subestação principal',
-      '5 – Galpão de estoque de transformadores (próximo à administração)',
-      '6 – CCM Refino',
-      '7 – CCM (sala de apoio no prédio CTM)',
-      '8 – Sala de elétrica e instrumentação'
+      '1 – Refeitório',
+      '2 – Área de estoque do refeitório',
+      '3 – Tanque GLP refeitório',
+      '4 – Sala da administração',
+      '5 – Banheiros do prédio administrativo',
+      '6 – Arquivo (sala RH)',
+      '7 – Sala de videoconferência',
+      '8 – Sala SGI',
+      '9 – Sala de espera dos taxistas',
+      '10 – Alojamento clube dos supervisores',
+      '11 – Viveiro',
+      '12 – Clube dos supervisores (parte interna)'
     ]
   },
   {
-    nome: 'Outros', // Para setores que não se encaixam nas categorias acima
-    subareas: []
+    nome: 'Meio Ambiente',
+    subareas: ['1 – Sala administrativa', '2 – Galpão de resíduos']
+  },
+  {
+    nome: 'Tecnologia da Informação',
+    subareas: ['1 – Sala administrativa', '2 – Depósito de peças (em frente ao armazém)']
+  },
+  {
+    nome: 'Engenharia de Manutenção',
+    subareas: ['1 – Sala administrativa', '2 – Sala de reuniões', '3 – Container STMIL']
+  },
+  {
+    nome: 'Laboratório',
+    subareas: ['1 – Sala administrativa', '2 – Sala de operações', '3 – Banheiros']
+  },
+  {
+    nome: 'Calcinação e Redução',
+    subareas: [
+      '1 – Prédio de alimentação',
+      '2 – Filtro de mangas da calcinação',
+      '3 – Nível calcinadores',
+      '4 – Salas de pré-aquecedores e bombeamento de óleo',
+      '5 – Nível Zero da calcinação',
+      '6 – Nível do prédio 5.500: Vazamento de escória/metal',
+      '7 – Nível do prédio 8.900: Abóbada, compressores, sala hidráulica red. I e II',
+      '8 – Nível do prédio 15.400: Nível dos hoists forno I e II',
+      '9 – Nível do prédio 20.900: Nível das pontes rolantes',
+      '10 – Banheiros',
+      '11 – Antiga sala de operação da calcinação redução',
+      '12 – Fosso de içamento de materiais ponte rolante I e II da redução',
+      '13 – Reservatório de água industrial acima do enchedor de pipa'
+    ]
+  },
+  {
+    nome: 'Refino',
+    subareas: [
+      '1 – Área dos pedreiros refrataristas',
+      '2 – Forno Demag',
+      '3 – Manutenção de panelas',
+      '4 – Banheiros',
+      '5 – Cabine de granulação',
+      '6 – Armazém de apoio à parada de manutenção (Antigo CTM)',
+      '7 – Sala antigo centro de treinamento (CTM)',
+      '8 – Filtros de mangas do refino',
+      '9 – Antiga britagem de escória (próximo aos filtros de mangas)',
+      '10 – Sala de descanso',
+      '11 – Vestiários'
+    ]
+  },
+  {
+    nome: 'Reflorestamento',
+    subareas: [
+      '1 – Administração Florestal',
+      '2 – Área de estoque de implementos agrícolas (atrás do armazém)',
+      '3 – Área de estacionamento de máquinas pesadas',
+      '4 – Galpão de reunião (Silvicultura)',
+      '5 – Container da colheita florestal',
+      '6 – Área de estoque de produtos químicos no viveiro florestal',
+      '7 – Vestiário do viveiro florestal',
+      '8 – Sala de treinamentos (próximo à casa de defensivos)',
+      '9 – Manutenção mecânica',
+      '10 – Viveiro florestal (casa de defensivos)',
+      '11 – Silvicultura',
+      '12 – Medicina',
+      '13 – Colheita florestal',
+      '14 – Horto Cristo Redentor',
+      '15 – Horto Rosariana',
+      '16 – Lavador de veículos',
+      '17 – Refeitório',
+      '18 – Tanque de abastecimento de óleo diesel'
+    ]
   }
 ];
 
@@ -1978,47 +2075,48 @@ function renderHistorico() {
     return;
   }
 
-  const ord = [...APP.inspecoes].sort((a, b) => new Date(b.data) - new Date(a.data));
-  const porSetor = {};
+  // Obtém os nomes dos setores únicos que possuem inspeções
+  const setoresComInsp = [...new Set(APP.inspecoes.map(i => i.setor))].sort();
 
-  ord.forEach(insp => {
-    if (!porSetor[insp.setor]) porSetor[insp.setor] = [];
-    porSetor[insp.setor].push(insp);
-  });
+  list.innerHTML = setoresComInsp.map(setor => {
+    const inspecoesSetor = APP.inspecoes
+      .filter(i => i.setor === setor)
+      .sort((a, b) => new Date(b.data) - new Date(a.data));
 
-  let html = '';
-  Object.keys(porSetor).forEach(setor => {
-    const inspSetor = porSetor[setor];
-    const porLocal = {};
-    inspSetor.forEach(insp => {
-      const local = localLabel(insp);
-      if (!porLocal[local]) porLocal[local] = [];
-      porLocal[local].push(insp);
-    });
+    const ultimaSetor = inspecoesSetor[0];
+    const resumoSetor = `${inspecoesSetor.length} inspeção(ões) registrada(s)`;
 
-    html += `
-      <div class="hist-sector-header">${setor}</div>
-    `;
-
-    Object.keys(porLocal).forEach(local => {
-      const inspLocal = porLocal[local];
-
-      html += `<div class="hist-local-group">
-                <div class="hist-local-title">${local}</div>`;
-
-      // Ordena inspeções do local por data decrescente
-      const inspOrdenadas = inspLocal.sort((a, b) => new Date(b.data) - new Date(a.data));
+    const areasHtml = inspecoesSetor.map(insp => {
+      const score = insp.notaGeral;
+      const statusClass = score >= 3.5 ? 'status-green' : score >= 2.5 ? 'status-gold' : score >= 1.5 ? 'status-orange' : 'status-red';
+      const labelArea = insp.subarea || 'Área geral do setor';
       
-      html += inspOrdenadas.map(i => {
-        // Pequeno ajuste no card para o contexto de histórico: removemos a margem lateral que já existe no grupo
-        return inspCardHTML(i).replace('class="insp-card"', 'class="insp-card" style="margin-left:0; margin-right:0;"');
-      }).join('');
+      return `
+        <div class="sector-area-item ${statusClass}" onclick="openDetalhe('${insp.id}')">
+          <div class="sector-area-top">
+            <div style="flex:1">
+              <div class="sector-area-name">${labelArea}</div>
+              <div class="sector-area-meta">${formatDate(insp.data)} · ${insp.periodo || ''} · ${insp.tecnico}</div>
+            </div>
+            <div style="font-family:var(--font-display); font-weight:700; color:${notaCor(score)}">${score != null ? score.toFixed(2) : '—'}</div>
+          </div>
+        </div>
+      `;
+    }).join('');
 
-      html += `</div>`;
-    });
-  });
-
-  list.innerHTML = html;
+    return `
+      <div class="sector-card">
+        <div class="sector-card-head">
+          <div>
+            <div class="sector-title">${setor}</div>
+            <div class="sector-sub">${resumoSetor}</div>
+          </div>
+          ${ultimaSetor ? notaBadge(ultimaSetor.notaGeral) : ''}
+        </div>
+        <div class="sector-area-list">${areasHtml}</div>
+      </div>
+    `;
+  }).join('');
 }
 
 // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
@@ -2724,6 +2822,7 @@ async function gerarPDFInsp(id) {
 
     for (const reg of registrosFotos) {
       const isNC = (reg.nota ?? 0) < 2;
+      const statusEmoji = isNC ? '👎' : '👍';
       const statusTxt = isNC ? 'NÃO CONFORME' : 'CONFORME';
       const statusCol = isNC ? [231, 76, 60] : [46, 204, 113];
 
@@ -2735,12 +2834,12 @@ async function gerarPDFInsp(id) {
 
       if (y + blocoH > 280) addFotoPage();
 
-      // Badge de Status (Joia Visual)
+      // Badge de Status (Joinha visual)
       doc.setFillColor(...statusCol);
-      doc.roundedRect(margin, y, 28, 5, 1, 1, 'F');
+      doc.roundedRect(margin, y, 44, 5, 1, 1, 'F');
       doc.setTextColor(255, 255, 255);
       doc.setFontSize(7);
-      doc.text(statusTxt, margin + 14, y + 3.8, { align: 'center' });
+      doc.text(`${statusEmoji} ${statusTxt}`, margin + 22, y + 3.8, { align: 'center' });
       y += 8;
 
       doc.setTextColor(30,41,59); doc.setFontSize(8.5); doc.setFont('helvetica','bold');
